@@ -1,0 +1,32 @@
+# sdkconfig.defaults — Tarot de Jicehel / console AKA (ESP32-S3, PSRAM octale).
+# Reglages critiques repris de pAKAman (meme carte). A utiliser avec :
+#   idf.py fullclean
+#   (supprimer le fichier sdkconfig existant, cible esp32 erronee)
+#   idf.py set-target esp32s3
+#   idf.py build flash monitor
+CONFIG_IDF_TARGET="esp32s3"
+
+# Flash 8 Mo, DIO 80 MHz
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+CONFIG_ESPTOOLPY_FLASHMODE_DIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+
+# PSRAM OCTALE (indispensable : l'atlas 788 Ko + titre 150 Ko y sont alloues)
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_TYPE_AUTO=y
+CONFIG_SPIRAM_CLK_IO=30
+CONFIG_SPIRAM_CS_IO=26
+CONFIG_SPIRAM_SPEED_80M=y
+CONFIG_SPIRAM_XIP_FROM_PSRAM=y
+CONFIG_SPIRAM_FETCH_INSTRUCTIONS=y
+CONFIG_SPIRAM_RODATA=y
+CONFIG_SPIRAM_USE_CAPS_ALLOC=y
+CONFIG_SPIRAM_ALLOW_STACK_EXTERNAL_MEMORY=y
+
+# Partition table (comme pAKAman)
+CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y
+
+# Pile de la tache principale + tick 1 kHz
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+CONFIG_FREERTOS_HZ=1000
